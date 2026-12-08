@@ -2,15 +2,17 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { AppDataProvider } from '../context/AppDataContext';
+import { LaunchSplash } from '../components/LaunchSplash';
+import { AppDataProvider, useAppData } from '../context/AppDataContext';
 import { useTheme } from '../theme/themes';
 
 function RootNavigator() {
   const { theme, isDark } = useTheme();
+  const { ready } = useAppData();
 
   return (
     <>
-      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <StatusBar style={!ready ? 'light' : isDark ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: theme.surface },
@@ -25,6 +27,7 @@ function RootNavigator() {
         <Stack.Screen name="settings" options={{ title: 'Configuración' }} />
         <Stack.Screen name="categories" options={{ title: 'Categorías' }} />
       </Stack>
+      <LaunchSplash ready={ready} />
     </>
   );
 }
