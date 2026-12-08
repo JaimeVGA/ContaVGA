@@ -5,18 +5,25 @@ node_modules/
 
 # Expo
 .expo/
+.expo-verify/
 dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native & builds
 .kotlin/
 *.orig.*
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
 *.mobileprovision
+*.apk
+*.aab
+
+# Testing & coverage
+coverage/
 
 # Metro
 .metro-health-check*
@@ -26,8 +33,9 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# macOS
+# OS
 .DS_Store
+Thumbs.db
 *.pem
 
 # local env files

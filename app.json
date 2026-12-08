@@ -30,6 +30,16 @@
       "expo-router",
       "expo-sqlite",
       "expo-sharing"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "28b7d560-e802-405a-a17e-8e69056d013e"
+      }
+    }
   }
 }
